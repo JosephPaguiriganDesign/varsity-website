@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://varsity.kingdigitalinc.com/sitemap.xml
