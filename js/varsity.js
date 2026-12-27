@@ -84,7 +84,7 @@
       name.textContent = btn.dataset.name;
       label.textContent = btn.dataset.label;
       badge.className = "badge " + (btn.dataset.live === "1" ? "badge-live" : "badge-review");
-      badge.innerHTML = btn.dataset.live === "1" ? '<span class="dot" aria-hidden="true"></span>Live on the App Store' : "In App Store Review";
+      badge.innerHTML = btn.dataset.live === "1" ? '<span class="dot" aria-hidden="true"></span>Live on the App Store' : "Coming soon to the App Store";
       link.href = btn.dataset.href;
       link.textContent = btn.dataset.live === "1" ? "Explore →" : "Learn more →";
     }
@@ -106,7 +106,7 @@
       const badgeHost = preview.querySelector("[data-preview-badge]");
       const badge = badgeHost.querySelector(".badge") || badgeHost;
       badge.className = "badge " + (card.dataset.live === "1" ? "badge-live" : "badge-review");
-      badge.innerHTML = card.dataset.live === "1" ? '<span class="dot" aria-hidden="true"></span>Live on the App Store' : "In App Store Review";
+      badge.innerHTML = card.dataset.live === "1" ? '<span class="dot" aria-hidden="true"></span>Live on the App Store' : "Coming soon to the App Store";
       const shot = preview.querySelector("[data-preview-shot]");
       shot.src = card.dataset.shot;
       shot.alt = card.dataset.shotAlt;
@@ -155,7 +155,13 @@
         t.tabIndex = on ? 0 : -1;
         panels[i].hidden = !on;
       });
-      tab.focus();
+      tab.focus({ preventScroll: true });
+      const tabsBar = root.querySelector(".switcher-tabs") || tab;
+      const headerH = document.querySelector(".site-header")?.getBoundingClientRect().height || 0;
+      const top = tabsBar.getBoundingClientRect().top;
+      if (top < headerH + 8) {
+        window.scrollTo({ top: window.scrollY + top - headerH - 12, behavior: reduce ? "auto" : "smooth" });
+      }
     }
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => activate(tab));
